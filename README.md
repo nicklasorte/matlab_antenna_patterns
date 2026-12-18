@@ -1,4 +1,4 @@
-﻿# matlab_antenna_patterns
+# matlab_antenna_patterns
 
 DRAFT//PRE-DECISIONAL. Antenna gain patterns in MATLAB, from public ITU-R
 Recommendations. Each function returns gain in dBi at an angle off the
@@ -8,6 +8,7 @@ Recommendation's range.
 | Function | Pattern |
 |---|---|
 | `antenna_f1245_rev1` | Rec. ITU-R F.1245-3 average pattern for fixed-service point-to-point antennas, 1 to 86 GHz |
+| `antenna_ap8_annex3_rev1` | Radio Regulations Appendix 8, Annex 3 earth station reference pattern (2024 edition, Volume 2, pp. 266-267); equations chosen by D/lambda |
 
 ## Use
 
