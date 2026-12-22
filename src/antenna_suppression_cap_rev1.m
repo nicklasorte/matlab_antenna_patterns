@@ -38,7 +38,9 @@ phi_deg = phi_deg + zeros(sz);
 g_base_dbi = g_base_dbi + zeros(sz);
 gmax_dbi = gmax_dbi + zeros(sz);
 band = discretize(phi_deg, edges_deg);       % NaN outside the table
-g_dbi = g_base_dbi;
 in = ~isnan(band);
-g_dbi(in) = min(g_base_dbi(in), gmax_dbi(in) - supp_db(band(in)).');
+cap = inf(sz);                               % no cap outside the table
+supp = supp_db(band(in));
+cap(in) = gmax_dbi(in) - reshape(supp, size(gmax_dbi(in)));   % shapes agree for row, column, or matrix input
+g_dbi = min(g_base_dbi, cap);
 end
