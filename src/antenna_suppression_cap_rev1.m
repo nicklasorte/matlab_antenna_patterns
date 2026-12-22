@@ -33,7 +33,7 @@ if numel(edges_deg) < 2 || any(diff(edges_deg) <= 0) || edges_deg(1) < 0 || edge
         numel(supp_db) ~= numel(edges_deg) - 1 || any(~isfinite(supp_db))
     error('antenna:supp:table', 'edges_deg must increase within 0 to 180 and supp_db needs one finite value per band.');
 end
-sz = size(phi_deg + g_base_dbi + gmax_dbi);
+sz = size(phi_deg + g_base_dbi + gmax_dbi); %#ok<ELARLOG> size after implicit expansion, on purpose
 phi_deg = phi_deg + zeros(sz);
 g_base_dbi = g_base_dbi + zeros(sz);
 gmax_dbi = gmax_dbi + zeros(sz);

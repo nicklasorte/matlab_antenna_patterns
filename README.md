@@ -9,6 +9,9 @@ Recommendation's range.
 |---|---|
 | `antenna_f1245_rev1` | Rec. ITU-R F.1245-3 average pattern for fixed-service point-to-point antennas, 1 to 86 GHz |
 | `antenna_ap8_annex3_rev1` | Radio Regulations Appendix 8, Annex 3 earth station reference pattern (2024 edition, Volume 2, pp. 266-267); equations chosen by D/lambda |
+| `antenna_f699_rev1` | Rec. ITU-R F.699-9 (02/2026) peak-envelope pattern for fixed-service antennas, 1 to 70 GHz (the pattern F.699-9 names for single-entry studies); same equations as Appendix 8 except at D/lambda = 100 |
+| `antenna_suppression_cap_rev1` | Caps any pattern at the main-beam gain minus a suppression-by-angle table (never raises it), for regulatory envelopes or a front-to-back ratio |
+| `antenna_suppression_table_rev1` | Minimum radiation suppression tables: 47 CFR 101.115 (6,875-7,125 MHz, Category A) and NTIA Manual Table 5.3.5 (7.125-8.5 GHz, Category A or B by diameter) |
 
 ## Use
 
@@ -24,6 +27,15 @@ antenna_f1245_rev1` lists the equations, the error identifiers, and the
 known limits (the Recommendation's own step at phi_m when D/lambda <= 100;
 the Annex 1 side-lobe model and the Note 7 circular-polarization adjustment
 aren't implemented).
+
+A capped pattern, for example the NTIA table on an F.1245-3 base:
+
+```matlab
+phi = 0:180;
+base = antenna_f1245_rev1(phi, 34.2, 7125, d_m=0.9);
+[edges, supp] = antenna_suppression_table_rev1("ntia_5_3_5", 0.9);   % Category B
+g = antenna_suppression_cap_rev1(phi, base, 34.2, edges, supp);     % -16.8 dBi past 100 degrees
+```
 
 ## Tests
 
