@@ -29,7 +29,7 @@ classdef test_antenna_f699_rev1 < matlab.unittest.TestCase
         function large_dish_branch(tc)
             % 4.5 m at 7125 MHz: D/lambda = 106.95 > 100
             % back lobe -10 dBi; at 20 degrees 32 - 25 log10(20) = -0.5257 dBi
-            % (phi_r = 15.85*106.95^-0.6 = 0.963 degrees, so 20 is on the side-lobe line)
+            % (phi_r = 15.85*106.95^-0.6 = 0.9606 degrees, so 20 is on the side-lobe line)
             g = @(p) antenna_f699_rev1(p, 47, 7125, d_m=4.5);
             tc.verifyEqual(g(180), -10, AbsTol=1e-12);
             tc.verifyEqual(g(20), -0.5257, AbsTol=1e-4);
