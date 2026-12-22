@@ -17,11 +17,11 @@ classdef test_antenna_f699_rev1 < matlab.unittest.TestCase
 
         function small_dish_hand_values(tc)
             % 1.8 m at 7125 MHz: D/lambda = 1.8*7125/299.792458 = 42.7796
-            % back lobe 10 - 10 log10(42.7796) = 10 - 16.3122 = -6.3122 dBi
-            % at 10 degrees: 52 - 16.3122 - 25 log10(10) = 10.6878 dBi
+            % back lobe 10 - 10 log10(42.7796) = 10 - 16.3124 = -6.3124 dBi
+            % at 10 degrees: 52 - 16.3124 - 25 log10(10) = 10.6876 dBi
             g = @(p) antenna_f699_rev1(p, 40.5, 7125, d_m=1.8);
-            tc.verifyEqual(g([48 90 180]), repmat(-6.3122, 1, 3), AbsTol=1e-4);
-            tc.verifyEqual(g(10), 10.6878, AbsTol=1e-4);
+            tc.verifyEqual(g([48 90 180]), repmat(-6.3124, 1, 3), AbsTol=1e-4);
+            tc.verifyEqual(g(10), 10.6876, AbsTol=1e-4);
             % 0.9 m, 34.2 dBi: D/lambda = 21.3898; back 10 - 13.3021 = -3.3021 dBi
             tc.verifyEqual(antenna_f699_rev1(180, 34.2, 7125, d_m=0.9), -3.3021, AbsTol=1e-4);
         end
