@@ -1,9 +1,9 @@
 # matlab_antenna_patterns
 
 DRAFT//PRE-DECISIONAL. Antenna gain patterns in MATLAB, from public ITU-R
-Recommendations. Each function returns gain in dBi at an angle off the
+Recommendations and NTIA documents. Each function returns gain in dBi at an angle off the
 antenna boresight, vectorized over every input, and fails loudly outside the
-Recommendation's range.
+source's range.
 
 | Function | Pattern |
 |---|---|
@@ -11,6 +11,7 @@ Recommendation's range.
 | `antenna_ap8_annex3_rev1` | Radio Regulations Appendix 8, Annex 3 earth station reference pattern (2024 edition, Volume 2, pp. 266-267); equations chosen by D/lambda |
 | `antenna_f699_rev1` | Rec. ITU-R F.699-9 (02/2026) peak-envelope pattern for fixed-service antennas, 1 to 70 GHz (the pattern F.699-9 names for single-entry studies); same equations as Appendix 8 except at D/lambda = 100 |
 | `antenna_aperec015v01_rev1` | ITU BR pattern APEREC015V01, the Radio Regulations Appendix 30B reference earth station pattern: Rec. ITU-R S.580-6 for D/lambda of 50 or more, extended to smaller antennas |
+| `antenna_statgain_rev1` | Statgain, NTIA TM-13-489 Table 4-1 (October 2012): gain by off-axis angle from the main-beam gain alone, 10 dBi or more |
 | `antenna_suppression_cap_rev1` | Caps any pattern at the main-beam gain minus a suppression-by-angle table (never raises it), for regulatory envelopes or a front-to-back ratio |
 | `antenna_suppression_table_rev1` | Minimum radiation suppression tables: 47 CFR 101.115 (6,875-7,125 MHz, Category A) and NTIA Manual Table 5.3.5 (7.125-8.5 GHz, Category A or B by diameter) |
 

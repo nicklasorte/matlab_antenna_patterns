@@ -79,7 +79,8 @@ classdef test_antenna_statgain_rev1 < matlab.unittest.TestCase
         end
         function errors(tc)
             tc.verifyError(@() antenna_statgain_rev1([1 181], 40), 'antenna:statgain:angle');
-            tc.verifyError(@() antenna_statgain_rev1(NaN, 40), 'antenna:statgain:angle');
+            tc.verifyError(@() antenna_statgain_rev1([1 NaN], 40), 'MATLAB:validators:mustBeNonnegative');
+            tc.verifyError(@() antenna_statgain_rev1(Inf, 40), 'antenna:statgain:angle');
             tc.verifyError(@() antenna_statgain_rev1(1, [40 9.99]), 'antenna:statgain:gain');
             tc.verifyError(@() antenna_statgain_rev1(-1, 40), 'MATLAB:validators:mustBeNonnegative');
             tc.verifyError(@() antenna_statgain_rev1(1, NaN), 'MATLAB:validators:mustBeFinite');
