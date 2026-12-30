@@ -1,9 +1,9 @@
 # matlab_antenna_patterns
 
 DRAFT//PRE-DECISIONAL. Antenna gain patterns in MATLAB, from public ITU-R
-Recommendations and NTIA documents. Each function returns gain in dBi at an angle off the
-antenna boresight, vectorized over every input, and fails loudly outside the
-source's range.
+Recommendations and NTIA documents. Each function returns gain in dBi at an
+angle off the antenna boresight, vectorized over every input, and fails loudly
+outside the source's range.
 
 | Function | Pattern |
 |---|---|

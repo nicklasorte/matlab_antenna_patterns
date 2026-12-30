@@ -41,15 +41,23 @@ classdef test_antenna_statgain_rev1 < matlab.unittest.TestCase
         end
         function category_edges(tc)
             % 22 and 48 dBi use the higher category.
-            % 22: past 48 degrees, 11 - 11 = 0; at 60 the lower category would give
-            % 42 - 25*log10(60) = -2.45 only below phi_b = 47.86, so use 47.9:
-            % 42 - 25*log10(47.9) = -0.0084 (the lower category gives 0).
+            % 22: between 47.86 degrees (the lower category's phi_b) and 48 the
+            % two differ. At 47.9: 42 - 25*log10(47.9) = -0.0084, against 0.
             tc.verifyEqual(antenna_statgain_rev1(47.9, 22), 42 - 25*log10(47.9), AbsTol=1e-12);
             tc.verifyEqual(antenna_statgain_rev1(47.9, 22 - 1e-9), 0, AbsTol=1e-12);
             % 48: phi_r = 27.466*10^-1.44 = 0.99723; 0.9965 is on the plateau (29).
             % The lower category ends its plateau at 250/10^2.4 = 0.99527: 29 - 25*log10(0.9965) = 29.0381.
             tc.verifyEqual(antenna_statgain_rev1(0.9965, 48), 29, AbsTol=1e-12);
             tc.verifyEqual(antenna_statgain_rev1(0.9965, 48 - 1e-9), 29.0381, AbsTol=1e-4);
+        end
+        function values_beside_each_breakpoint(tc)
+            % Pin the constants in phi_m, phi_r and phi_b.
+            % 40 dBi, 2.05 (phi_m = 2.0616): 40 - 4*2.05^2 = 23.19; the plateau is 23.
+            tc.verifyEqual(antenna_statgain_rev1(2.05, 40), 23.19, AbsTol=1e-10);
+            % 50 dBi (phi_r = 0.868551): 30.5 at 0.8685, and 29 - 25*log10(0.8686) = 30.5295.
+            tc.verifyEqual(antenna_statgain_rev1([0.8685 0.8686], 50), [30.5 30.5295], AbsTol=1e-4);
+            % 15 dBi, 66.0 (phi_b = 66.069): 45.5 - 25*log10(66) = 0.0114; past phi_b it is 0.
+            tc.verifyEqual(antenna_statgain_rev1([66.0 66.1], 15), [0.0114 0], AbsTol=1e-4);
         end
         function continuous_and_falling(tc)
             % The main beam meets the plateau, and the printed constants leave

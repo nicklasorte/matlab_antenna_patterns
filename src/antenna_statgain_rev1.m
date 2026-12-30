@@ -39,16 +39,22 @@ function g_dbi = antenna_statgain_rev1(phi_deg, gmax_dbi)
 %     antenna:statgain:gain    Any gmax_dbi below 10 dBi.
 %     MATLAB:validators:*      Negative, NaN or complex phi_deg, or non-finite gmax_dbi
 %                              (arguments block).
-%   One bad element stops the whole call; nothing comes back as NaN.
+%   One bad element stops the whole call.
 %
 %   Known limits (read before relying on the result)
-%     - TM-13-489 gives these formulas for fixed service antennas. Its source,
-%       ECAC-TN-85-023, is titled for fixed-azimuth antennas. For a rotating
-%       radar or another shaped beam, check that a symmetric pattern suits
-%       the analysis.
+%     - TM-13-489 gives these formulas for fixed service antennas. Its Table
+%       5-43 gives the same equations as the Rec. ITU-R M.1652-1 pattern for
+%       5 GHz radars. That doesn't cover other bands or shaped beams, such as
+%       cosecant-squared.
+%     - Side lobes are about 3 dB below the Rec. ITU-R F.699-7 peak envelope
+%       (TM-13-489 Table 6-6), so changing from F.699 to Statgain lowers the
+%       calculated interference. Use a measured pattern when there is one.
 %     - Rotationally symmetric: the gain depends only on the off-axis angle.
 %     - No frequency or polarization input.
 %     - Below 10 dBi, TM-13-489 uses the Wolfgain formula, which isn't here.
+%     - Tables 6-14 and 6-15 of TM-13-489 (40 and 41 dBi) print breakpoints of
+%       14 and 20 degrees, which don't follow from Table 4-1. This function
+%       follows Table 4-1.
 %     - The printed constants leave small steps, at most 0.06 dB, at phi_r and phi_b.
 %
 %   Source: C.W. Wang and T. Keech, "Antenna Models for Electromagnetic
