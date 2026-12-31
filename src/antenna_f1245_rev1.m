@@ -99,15 +99,18 @@ end
 if any(f_mhz(:) < 1000 | f_mhz(:) > 86000)
     error('antenna:f1245:frequency', 'F.1245-3 covers 1000 to 86000 MHz; got %g to %g MHz.', min(f_mhz(:)), max(f_mhz(:)));
 end
+% EQ: with no diameter, 20*log10(D/lambda) = Gmax - 7.7 dB
 dl = 10.^((gmax_dbi - 7.7)/20);               % Note 2
 has_d = ~isnan(d_m);
 dl(has_d) = d_m(has_d).*f_mhz(has_d)/299.792458;   % D/lambda, c = 299.792458 Mm/s
+% EQ: gain of the first side lobe (dBi): G1 = 2 + 15*log10(D/lambda)
 g1 = 2 + 15*log10(dl);
 bad = gmax_dbi < g1;
 if any(bad(:))
     k = find(bad, 1);
     error('antenna:f1245:gain', 'gmax_dbi (%g) is below G1 (%g dBi) for D/lambda = %g (%d element(s)).', gmax_dbi(k), g1(k), dl(k), nnz(bad));
 end
+% EQ: end of the main lobe (deg) = 20 * lambda/D * sqrt(Gmax - G1)
 phi_m = 20./dl.*sqrt(gmax_dbi - g1);
 phi_r = 12.02*dl.^-0.6;
 above70 = f_mhz > 70000;                      % 70 to 86 GHz equations
@@ -117,15 +120,18 @@ g_hi_low  = -3 - 10*above70 - 5*log10(dl);
 big = dl > 100;
 g_dbi = NaN(sz);
 in_main = phi_deg < phi_m;
+% EQ: main lobe gain (dBi) = Gmax - 2.5e-3 * (D/lambda * phi)^2, with phi in deg
 g_dbi(in_main) = gmax_dbi(in_main) - 2.5e-3*(dl(in_main).*phi_deg(in_main)).^2;
 plateau_end = max(phi_m, phi_r);
 idx = big & ~in_main & phi_deg < plateau_end;
 g_dbi(idx) = g1(idx);
 idx = big & phi_deg >= plateau_end & phi_deg < phi_hi;
+% EQ: average side lobes for D/lambda > 100 (dBi) = 29 - 25*log10(phi)
 g_dbi(idx) = 29 - 25*log10(phi_deg(idx));
 idx = big & phi_deg >= phi_hi;
 g_dbi(idx) = g_hi_100(idx);
 idx = ~big & ~in_main & phi_deg < phi_hi;
+% EQ: average side lobes for D/lambda <= 100 (dBi) = 39 - 5*log10(D/lambda) - 25*log10(phi)
 g_dbi(idx) = 39 - 5*log10(dl(idx)) - 25*log10(phi_deg(idx));
 idx = ~big & phi_deg >= phi_hi;
 g_dbi(idx) = g_hi_low(idx);

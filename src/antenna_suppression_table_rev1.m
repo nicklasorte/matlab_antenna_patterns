@@ -34,7 +34,9 @@ end
 if ~(isfinite(d_m) && d_m > 0)
     error('antenna:supp:diameter', 'd_m must be a finite positive diameter in meters.');
 end
-edges_deg = [5 10 15 20 30 100 140 180];
+edges_deg = [5 10 15 20 30 100 140 180];   % Band edges, angle off the main beam (deg)
+% BRANCH: name selects the rule. The values are the least suppression (dB below the main beam) in
+% each band of angles (deg)
 switch name
     case "fcc_101_115_cat_a"
         supp_db = [25 29 33 36 42 55 55];

@@ -91,9 +91,11 @@ if any(phi_deg(:) > 180)
     error('antenna:ap8:angle', 'phi_deg must be between 0 and 180 degrees.');
 end
 
+% EQ: with no diameter, 20*log10(D/lambda) = Gmax - 7.7 dB
 dl = 10.^((gmax_dbi - 7.7)/20);               % footnote 4
 has_d = ~isnan(d_m);
 dl(has_d) = d_m(has_d).*f_mhz(has_d)/299.792458;   % D/lambda, c = 299.792458 Mm/s
+% EQ: gain of the first side lobe (dBi): G1 = 2 + 15*log10(D/lambda)
 g1 = 2 + 15*log10(dl);
 bad = gmax_dbi < g1;
 if any(bad(:))
@@ -101,6 +103,7 @@ if any(bad(:))
     error('antenna:ap8:gain', 'gmax_dbi (%g) is below G1 (%g dBi) for D/lambda = %g (%d element(s)).', ...
         gmax_dbi(k), g1(k), dl(k), nnz(bad));
 end
+% EQ: end of the main lobe (deg) = 20 * lambda/D * sqrt(Gmax - G1)
 phi_m = 20./dl.*sqrt(gmax_dbi - g1);
 big = dl >= 100;
 phi_side = 100./dl;                           % D/L < 100: side lobes start at 100 lambda/D
@@ -108,13 +111,16 @@ phi_side(big) = 15.85*dl(big).^-0.6;          % D/L >= 100: side lobes start at 
 
 g_dbi = NaN(sz);
 in_main = phi_deg < phi_m;
+% EQ: main lobe gain (dBi) = Gmax - 2.5e-3 * (D/lambda * phi)^2, with phi in deg
 g_dbi(in_main) = gmax_dbi(in_main) - 2.5e-3*(dl(in_main).*phi_deg(in_main)).^2;
 idx = ~in_main & phi_deg < phi_side;
 g_dbi(idx) = g1(idx);
 side = ~in_main & phi_deg >= phi_side & phi_deg < 48;
 idx = side & big;
+% EQ: side lobes for a large dish (dBi) = 32 - 25*log10(phi)
 g_dbi(idx) = 32 - 25*log10(phi_deg(idx));
 idx = side & ~big;
+% EQ: side lobes for a small dish (dBi) = 52 - 10*log10(D/lambda) - 25*log10(phi)
 g_dbi(idx) = 52 - 10*log10(dl(idx)) - 25*log10(phi_deg(idx));
 idx = ~in_main & phi_deg >= 48 & big;
 g_dbi(idx) = -10;

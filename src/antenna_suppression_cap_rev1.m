@@ -42,5 +42,6 @@ in = ~isnan(band);
 cap = inf(sz);                               % no cap outside the table
 supp = supp_db(band(in));
 cap(in) = gmax_dbi(in) - reshape(supp, size(gmax_dbi(in)));   % shapes agree for row, column, or matrix input
+% EQ: gain (dBi) = min(base pattern, Gmax - suppression). The cap only lowers a gain
 g_dbi = min(g_base_dbi, cap);
 end
